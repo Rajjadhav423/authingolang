@@ -1,0 +1,12 @@
+# Binaries
+*.exe
+*.test
+*.out
+authingolang
+
+# Env
+.env
+
+# IDE
+.vscode/
+.idea/

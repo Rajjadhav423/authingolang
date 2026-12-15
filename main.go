@@ -2,6 +2,8 @@ package main
 
 import (
 	"authingolang/app"
+	"authingolang/config/env"
+	"fmt"
 )
 
 func main() {
@@ -14,7 +16,10 @@ func main() {
 	// }
 	// app.Run()
 
-	cnfg := app.NewConfig(":3001")
+	env.Load()
+	port := env.GetString("PORT", ":8001")
+	fmt.Println("the port is ", port)
+	cnfg := app.NewConfig(port)
 	app := app.NewApplication(cnfg)
 	app.Run()
 }
